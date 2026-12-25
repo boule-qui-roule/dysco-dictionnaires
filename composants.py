@@ -3,7 +3,7 @@
     python3 composants.py sherpa-onnx-zipa-….tar.bz2 rapidocr-….whl dossier-des-vraies-voix Apache-2.0.txt
 
 Les archives sont écrites dans « composants », à la date du jour. Le programme affiche leur
-taille et leur somme SHA-256, à recopier dans PaquetsDeComposants.kt. Les mêmes sources donnent les mêmes fichiers.
+taille et leur somme SHA-256, à recopier dans Composant.kt. Les mêmes sources donnent les mêmes fichiers.
 """
 
 import csv
