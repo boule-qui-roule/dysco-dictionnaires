@@ -9,6 +9,7 @@ Résultat : une archive `2024.11.01/fr-XX.zip` par langue, avec un fichier par s
 
 Dans un fichier, une ligne par mot, « mot|traduction|traduction », la plus probable d'abord. Une traduction est d'autant
 plus probable qu'elle sert à plusieurs sens du mot, qu'elle y est citée tôt, et que l'autre sens la donne aussi.
+Les couples de `courants`, écrits à la main, passent devant.
 """
 
 import gzip
@@ -24,6 +25,8 @@ TRADUCTIONS_GARDEES = 6
 MOTS_AU_PLUS = 4
 # À 0, tous les sens d'un mot se valent ; à 1, le deuxième vaut moitié moins que le premier.
 ORDRE = 0.5
+# Le poids ajouté à un couple écrit à la main : assez pour passer devant tous les autres.
+COURANT = 100
 FRANCAIS = "fra"
 # Toujours la même date dans l'archive : les mêmes sources donnent le même fichier, donc la même somme de contrôle.
 DATE = (2024, 11, 1, 0, 0, 0)
@@ -106,6 +109,9 @@ def main():
         couples = lire(FRANCAIS, freedict)
         for (mot, traduction), poids in lire(freedict, FRANCAIS).items():
             couples[traduction, mot] += poids
+        for ligne in Path(f"courants/{code}.txt").read_text(encoding="utf-8").splitlines():
+            if not ligne.startswith("#"):
+                couples[tuple(ligne.split("|"))] += COURANT
         envers = {(b, a): poids for (a, b), poids in couples.items()}
         fichiers = {f"fr-{code}.txt": ecrire(couples), f"{code}-fr.txt": ecrire(envers), "LICENCE.txt": licence}
         chemin = DOSSIER / f"fr-{code}.zip"

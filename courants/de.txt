@@ -1,0 +1,27 @@
+# Mots courants que la source classe mal ou n'a pas, écrits à la main : « français|allemand ». Ils passent devant.
+cheveux|Haare
+yeux|Augen
+dents|Zähne
+marron|braun
+jaune|gelb
+fille|Mädchen
+cochon|Schwein
+poule|Huhn
+viande|Fleisch
+stylo|Stift
+stylo|Kugelschreiber
+règle|Lineal
+porte|Tür
+fleur|Blume
+vélo|Fahrrad
+voiture|Auto
+bateau|Schiff
+gros|dick
+marcher|gehen
+écouter|hören
+trois|drei
+professeur|Lehrer
+bonjour|guten Tag
+bonjour|hallo
+salle|Saal
+chaussettes|Socken

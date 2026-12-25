@@ -16,6 +16,8 @@ dans un nouveau dossier.
 
 ## Refaire les fichiers
 
+Pour corriger la traduction d'un mot courant, l'ajouter dans `courants`.
+
 1. Télécharger les paquets Debian `dict-freedict-fra-spa`, `spa-fra`, `fra-deu`, `deu-fra` et `fra-ita`
    (version 2024.11.01-2), et les déballer dans `sources` avec `dpkg -x`.
 2. `python3 generer.py es=spa de=deu it=ita`

@@ -5,7 +5,8 @@ Source : dictionnaires FreeDict (https://freedict.org), version 2024.11.01, tir�
 écrits par leurs contributeurs.
 
 Modifications : définitions, prononciations et natures des mots retirées ; explications et abréviations retirées ;
-les deux sens réunis ; traductions classées, six au plus par mot.
+les deux sens réunis ; traductions classées, six au plus par mot ;
+quelques dizaines de mots courants ajoutés ou remontés à la main.
 
 Licence : Creative Commons Attribution - Partage dans les mêmes conditions 3.0
 https://creativecommons.org/licenses/by-sa/3.0/deed.fr
