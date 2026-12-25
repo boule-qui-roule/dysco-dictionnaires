@@ -1,0 +1,12 @@
+Dictionnaires préparés pour l'application Dysco.
+
+Source : dictionnaires FreeDict (https://freedict.org), version 2024.11.01, tirés par WikDict
+(https://www.wikdict.com, Karl Bartel) du Wiktionnaire et de ses versions dans d'autres langues,
+écrits par leurs contributeurs.
+
+Modifications : définitions, prononciations et natures des mots retirées ; explications et abréviations retirées ;
+les deux sens réunis ; traductions classées, six au plus par mot.
+
+Licence : Creative Commons Attribution - Partage dans les mêmes conditions 3.0
+https://creativecommons.org/licenses/by-sa/3.0/deed.fr
+Ces dictionnaires modifiés sont partagés sous la même licence, sans garantie.
