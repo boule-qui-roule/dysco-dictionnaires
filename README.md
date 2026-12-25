@@ -1,6 +1,10 @@
-# Dictionnaires de Dysco
+# Fichiers à télécharger de Dysco
 
-Des dictionnaires bilingues à télécharger depuis l'application Dysco, pour traduire des mots pris en photo.
+Ce que l'application Dysco télécharge à la demande : des dictionnaires, et des composants trop lourds pour y être inclus.
+
+## Dictionnaires
+
+Ils traduisent des mots pris en photo.
 
 | Langues | Fichier |
 |---|---|
@@ -14,7 +18,22 @@ Les traductions ne sont pas relues : elles sont à vérifier avant de les appren
 **Un fichier publié ne change plus** : l'application vérifie sa taille et sa somme de contrôle. Une nouvelle version va
 dans un nouveau dossier.
 
-## Refaire les fichiers
+## Composants
+
+Dans la [publication `composants-2026-12-25`](../../releases/tag/composants-2026-12-25). Eux non plus ne changent plus.
+
+| Fichier | Contenu | Taille |
+|---|---|---|
+| `prononciation.zip` | Le modèle ZIPA, qui écrit les sons entendus | 55 Mo |
+| `lecture.zip` | Les modèles PP-OCRv6, qui lisent les mots d'une photo | 27 Mo |
+| `vraies-voix.zip` | 3 439 mots anglais dits par de vraies personnes | 13 Mo |
+
+`composants.py` les fabrique et vérifie que chaque son a son auteur et sa licence ; son en-tête dit comment le lancer.
+Ses sources : la publication `asr-models` de [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models),
+[RapidOCR 3.10.1](https://pypi.org/project/rapidocr/3.10.1/) et le dossier préparé par `tools/lingua-libre/preparer.py`
+de Dysco. Sans les sons d'origine, `vraies-voix.zip`, une fois ouvert, sert de dossier.
+
+## Refaire les dictionnaires
 
 Pour corriger la traduction d'un mot courant, l'ajouter dans `courants`.
 
@@ -27,4 +46,6 @@ Il n'y a pas de dictionnaire italien-français à la source : ce sens est tiré 
 ## Licences
 
 - Dictionnaires : [CC BY-SA 3.0](LICENCE.txt), d'après FreeDict, WikDict et le Wiktionnaire.
-- `generer.py` : [GPL 3](https://www.gnu.org/licenses/gpl-3.0.html).
+- Composants : ZIPA sous CC BY 4.0, PP-OCRv6 sous Apache 2.0, chaque son sous la licence écrite dans `liste.tsv`. Chaque
+  archive contient `LICENCE.txt`.
+- `generer.py` et `composants.py` : [GPL 3](https://www.gnu.org/licenses/gpl-3.0.html).
