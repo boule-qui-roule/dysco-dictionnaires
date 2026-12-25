@@ -20,7 +20,7 @@ dans un nouveau dossier.
 
 ## Composants
 
-Dans la [publication `composants-2026-12-25`](../../releases/tag/composants-2026-12-25). Eux non plus ne changent plus.
+Dans le dossier [composants/2026-12-25](composants/2026-12-25). Eux non plus ne changent plus.
 
 | Fichier | Contenu | Taille |
 |---|---|---|

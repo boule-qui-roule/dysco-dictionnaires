@@ -2,11 +2,12 @@
 
     python3 composants.py sherpa-onnx-zipa-….tar.bz2 rapidocr-….whl dossier-des-vraies-voix Apache-2.0.txt
 
-Les archives sont écrites dans « composants », à joindre ensuite à une publication GitHub. Le programme affiche leur
+Les archives sont écrites dans « composants », à la date du jour. Le programme affiche leur
 taille et leur somme SHA-256, à recopier dans PaquetsDeComposants.kt. Les mêmes sources donnent les mêmes fichiers.
 """
 
 import csv
+import datetime
 import hashlib
 import re
 import sys
@@ -14,7 +15,7 @@ import tarfile
 import zipfile
 from pathlib import Path
 
-SORTIE = Path(__file__).resolve().parent / "composants"
+SORTIE = Path(__file__).resolve().parent / "composants" / datetime.date.today().isoformat()
 
 LICENCE_PRONONCIATION = """Modèle ZIPA (Zhu et collaborateurs), converti par le projet sherpa-onnx.
 Licence CC BY 4.0 : https://creativecommons.org/licenses/by/4.0/deed.fr
@@ -38,7 +39,7 @@ LICENCES_ADMISES = re.compile(r"Public domain|CC0|CC BY(-SA)? [234]\.\d( \w+)?")
 
 def ecrire(nom: str, fichiers: dict[str, bytes]) -> None:
     """Écrit une archive toujours identique : ordre, dates et droits fixes."""
-    SORTIE.mkdir(exist_ok=True)
+    SORTIE.mkdir(parents=True, exist_ok=True)
     chemin = SORTIE / nom
     with zipfile.ZipFile(chemin, "w") as archive:
         for interne, contenu in sorted(fichiers.items()):
