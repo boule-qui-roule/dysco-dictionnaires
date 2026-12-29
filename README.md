@@ -33,6 +33,17 @@ Ses sources : la publication `asr-models` de [sherpa-onnx](https://github.com/k2
 [RapidOCR 3.10.1](https://pypi.org/project/rapidocr/3.10.1/) et le dossier préparé par `tools/lingua-libre/preparer.py`
 de Dysco. Sans les sons d'origine, `vraies-voix.zip`, une fois ouvert, sert de dossier.
 
+## Voix enregistrées d'avance
+
+Dans le dossier [voix](voix), un dossier par date. Elles non plus ne changent plus.
+
+| Fichier | Contenu |
+|---|---|
+| [`2026-12-29/estelle.zip`](voix/2026-12-29/estelle.zip) | Les consignes de Dysco en français, dites par une voix de synthèse |
+
+`liste.tsv` dit ce que contient chaque son. Les sons sont fabriqués par intelligence artificielle, avec
+`tools/voix-enregistrees` de Dysco ; `voix.py` les range dans l'archive.
+
 ## Refaire les dictionnaires
 
 Pour corriger la traduction d'un mot courant, l'ajouter dans `courants`.
@@ -48,4 +59,5 @@ Il n'y a pas de dictionnaire italien-français à la source : ce sens est tiré 
 - Dictionnaires : [CC BY-SA 3.0](LICENCE.txt), d'après FreeDict, WikDict et le Wiktionnaire.
 - Composants : ZIPA sous CC BY 4.0, PP-OCRv6 sous Apache 2.0, chaque son sous la licence écrite dans `liste.tsv`. Chaque
   archive contient `LICENCE.txt`.
-- `generer.py` et `composants.py` : [GPL 3](https://www.gnu.org/licenses/gpl-3.0.html).
+- Voix enregistrées d'avance : la licence est dans chaque archive. Estelle : CC0.
+- `generer.py`, `composants.py` et `voix.py` : [GPL 3](https://www.gnu.org/licenses/gpl-3.0.html).
