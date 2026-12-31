@@ -1,13 +1,16 @@
 """Range dans une archive les sons d'une voix enregistrée d'avance, faits par tools/voix-enregistrees de Dysco.
 
-    python3 voix.py estelle dossier-des-sons
+    python3 voix.py estelle dossier-des-sons [autres-dossiers…]
 
-L'archive est écrite dans « voix », à la date du jour. Le programme affiche sa taille et sa somme SHA-256, à recopier dans
+L'archive est écrite dans « voix », à la date du jour, avec un numéro si cette date a déjà la sienne : un fichier publié ne
+change plus. Plusieurs dossiers se complètent ; pour une même phrase, le dernier l'emporte. Une archive publiée, une fois
+ouverte, sert de dossier. Le programme affiche sa taille et sa somme SHA-256, à recopier dans
 PaquetsDeVoix.kt. Les mêmes sons donnent le même fichier.
 """
 
 import datetime
 import hashlib
+import itertools
 import re
 import sys
 import zipfile
@@ -22,15 +25,29 @@ Sons : domaine public (CC0), https://creativecommons.org/publicdomain/zero/1.0/d
 }
 
 
+def sortie_libre(voix: str) -> Path:
+    jour = datetime.date.today().isoformat()
+    for numero in itertools.count(1):
+        sortie = Path(__file__).resolve().parent / "voix" / (jour if numero == 1 else f"{jour}-{numero}") / f"{voix}.zip"
+        if not sortie.exists():
+            return sortie
+
+
 def main() -> None:
-    voix, dossier = sys.argv[1], Path(sys.argv[2])
-    liste = (dossier / "liste.tsv").read_text(encoding="utf-8")
-    noms = sorted({ligne.split("\t")[2] for ligne in liste.splitlines()[1:]})
-    if not all(re.fullmatch(r"[0-9a-f]{12}\.ogg", nom) for nom in noms):
-        sys.exit("Nom de fichier inattendu dans liste.tsv")
-    contenu = {"LICENCE.txt": LICENCES[voix].encode(), "liste.tsv": liste.encode()}
-    contenu |= {nom: (dossier / nom).read_bytes() for nom in noms}
-    sortie = Path(__file__).resolve().parent / "voix" / datetime.date.today().isoformat() / f"{voix}.zip"
+    voix, dossiers = sys.argv[1], [Path(d) for d in sys.argv[2:]]
+    lignes, sons = {}, {}
+    for dossier in dossiers:
+        entete, *liste = (dossier / "liste.tsv").read_text(encoding="utf-8").splitlines()
+        for ligne in liste:
+            texte, _, nom = ligne.split("\t")
+            if not re.fullmatch(r"[0-9a-f]{12}\.ogg", nom):
+                sys.exit("Nom de fichier inattendu dans liste.tsv")
+            lignes[texte] = ligne
+            sons[nom] = (dossier / nom).read_bytes()
+    noms = sorted({ligne.split("\t")[2] for ligne in lignes.values()})
+    contenu = {"LICENCE.txt": LICENCES[voix].encode(), "liste.tsv": "\n".join([entete, *lignes.values(), ""]).encode()}
+    contenu |= {nom: sons[nom] for nom in noms}
+    sortie = sortie_libre(voix)
     sortie.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(sortie, "w") as archive:
         for nom, octets in contenu.items():
@@ -39,7 +56,7 @@ def main() -> None:
             info.compress_type = zipfile.ZIP_STORED if nom.endswith(".ogg") else zipfile.ZIP_DEFLATED
             archive.writestr(info, octets)
     octets = sortie.read_bytes()
-    print(f"{sortie.name} : {len(noms)} sons, {len(octets)} octets, {hashlib.sha256(octets).hexdigest()}")
+    print(f"{sortie.parent.name}/{sortie.name} : {len(noms)} sons, {len(octets)} octets, {hashlib.sha256(octets).hexdigest()}")
 
 
 if __name__ == "__main__":

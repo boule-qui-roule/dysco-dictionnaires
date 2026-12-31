@@ -41,6 +41,7 @@ Dans le dossier [voix](voix), un dossier par date. Elles non plus ne changent pl
 |---|---|
 | [`2026-12-29/estelle.zip`](voix/2026-12-29/estelle.zip) | Les consignes de Dysco en français, dites par une voix de synthèse |
 | [`2026-12-31/estelle.zip`](voix/2026-12-31/estelle.zip) | La même voix, avec aussi les mots français proposés par Dysco |
+| [`2026-12-31-2/estelle.zip`](voix/2026-12-31-2/estelle.zip) | Avec aussi les phrases du plongeur, de l'alpiniste et du coureur |
 
 `liste.tsv` dit ce que contient chaque son. Les sons sont fabriqués par intelligence artificielle, avec
 `tools/voix-enregistrees` de Dysco ; `voix.py` les range dans l'archive.
