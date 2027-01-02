@@ -33,6 +33,11 @@ LICENCES = {
     "juliette": cml_tts(7591),
     "manon": cml_tts(10087),
     "victor": cml_tts(2223),
+    "emily": f"""{MODELE}Timbre d'après un enregistrement du locuteur p228 du CSTR VCTK Corpus (Yamagishi, Veaux et MacDonald,
+université d'Édimbourg), licence CC BY 4.0, raccourci et converti.
+Source : https://datashare.ed.ac.uk/handle/10283/3443
+Sons : CC BY 4.0, https://creativecommons.org/licenses/by/4.0/deed.fr
+""",
     "antoine": f"""{MODELE}Timbre d'après un enregistrement du projet Unmute de Kyutai (kyutai/tts-voices), domaine public (CC0).
 Sons : domaine public (CC0), https://creativecommons.org/publicdomain/zero/1.0/deed.fr
 """,
