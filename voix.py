@@ -16,7 +16,26 @@ import sys
 import zipfile
 from pathlib import Path
 
+MODELE = """Voix de synthèse : ces sons sont fabriqués par intelligence artificielle, personne ne les a prononcés.
+Modèle : Qwen3-TTS 0.6B Base (Alibaba, équipe Qwen), licence Apache 2.0.
+"""
+
+
+def cml_tts(lecteur: int) -> str:
+    return f"""{MODELE}Timbre d'après un enregistrement du lecteur {lecteur} de CML-TTS (lectures LibriVox), licence CC BY 4.0, raccourci et converti.
+Source : https://www.openslr.org/146/ et https://huggingface.co/kyutai/tts-voices
+Sons : CC BY 4.0, https://creativecommons.org/licenses/by/4.0/deed.fr
+"""
+
+
 LICENCES = {
+    "alice": cml_tts(3267),
+    "juliette": cml_tts(7591),
+    "manon": cml_tts(10087),
+    "victor": cml_tts(2223),
+    "antoine": f"""{MODELE}Timbre d'après un enregistrement du projet Unmute de Kyutai (kyutai/tts-voices), domaine public (CC0).
+Sons : domaine public (CC0), https://creativecommons.org/publicdomain/zero/1.0/deed.fr
+""",
     "estelle": """Voix de synthèse : ces sons sont fabriqués par intelligence artificielle, personne ne les a prononcés.
 Modèle : Qwen3-TTS 0.6B Base (Alibaba, équipe Qwen), licence Apache 2.0.
 Timbre d'après un enregistrement du projet Unmute de Kyutai (kyutai/tts-voices), domaine public (CC0).

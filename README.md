@@ -42,6 +42,8 @@ Dans le dossier [voix](voix), un dossier par date. Elles non plus ne changent pl
 | [`2026-12-29/estelle.zip`](voix/2026-12-29/estelle.zip) | Les consignes de Dysco en français, dites par une voix de synthèse |
 | [`2026-12-31/estelle.zip`](voix/2026-12-31/estelle.zip) | La même voix, avec aussi les mots français proposés par Dysco |
 | [`2026-12-31-2/estelle.zip`](voix/2026-12-31-2/estelle.zip) | Avec aussi les phrases du plongeur, de l'alpiniste et du coureur |
+| [`2027-01-01/estelle.zip`](voix/2027-01-01/estelle.zip) | Avec aussi les phrases ajoutées ou changées depuis |
+| `alice.zip`, `juliette.zip`, `manon.zip`, `antoine.zip` et `victor.zip` dans [`2027-01-01`](voix/2027-01-01) | Les consignes de Dysco en français, dites par cinq autres voix de synthèse |
 
 `liste.tsv` dit ce que contient chaque son. Les sons sont fabriqués par intelligence artificielle, avec
 `tools/voix-enregistrees` de Dysco ; `voix.py` les range dans l'archive.
@@ -61,5 +63,6 @@ Il n'y a pas de dictionnaire italien-français à la source : ce sens est tiré 
 - Dictionnaires : [CC BY-SA 3.0](LICENCE.txt), d'après FreeDict, WikDict et le Wiktionnaire.
 - Composants : ZIPA sous CC BY 4.0, PP-OCRv6 sous Apache 2.0, chaque son sous la licence écrite dans `liste.tsv`. Chaque
   archive contient `LICENCE.txt`.
-- Voix enregistrées d'avance : la licence est dans chaque archive. Estelle : CC0.
+- Voix enregistrées d'avance : la licence est dans chaque archive. Estelle et Antoine : CC0. Alice, Juliette, Manon et
+  Victor : CC BY 4.0, d'après le corpus CML-TTS.
 - `generer.py`, `composants.py` et `voix.py` : [GPL 3](https://www.gnu.org/licenses/gpl-3.0.html).
